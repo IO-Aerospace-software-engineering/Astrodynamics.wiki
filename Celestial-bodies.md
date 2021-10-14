@@ -9,8 +9,8 @@ double res = IO::SDK::Body::SphereOfInfluence(semimajorAxis, majorMass, minorMas
 
 ## Get the sphere of influence from celestial body
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 double earthSOI = earth->GetSphereOfInfluence();
 double sunSOI = sun->GetSphereOfInfluence(); // std::numeric_limits<double>::infinity()
@@ -117,6 +117,7 @@ auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
 
+// Then we get sideral rotation period in hours
 double earthSideralRotationPeriod = earth->GetSideralRotationPeriod(epoch).GetHours().count();
 ```
 
