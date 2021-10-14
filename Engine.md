@@ -1,5 +1,3 @@
-# Engine
-
 ## Build engine and get its informations
 ```C++
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth");
