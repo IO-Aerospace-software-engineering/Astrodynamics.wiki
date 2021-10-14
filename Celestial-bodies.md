@@ -53,18 +53,18 @@ auto sv2 = earth->ReadEphemeris(IO::SDK::Frames::InertialFrames::GetICRF(), IO::
 auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
-auto marsBarycenter = std::make_shared<IO::SDK::Body::CelestialBody>(4, "mars", sun);
+auto marsBarycenter = std::make_shared<IO::SDK::Body::CelestialBody>(4, "mars", sun); // Mars barycenter NAIF ID Codes is 4, sun parameter is the center of motion for mars
 
 auto sv = earth->GetRelativeStatevector(marsBarycenter->ReadEphemeris( IO::SDK::Frames::InertialFrames::GetICRF(), IO::SDK::AberrationsEnum::None, epoch,*sun));
 ```
 
 ## Check if is in sphere of influence
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);  // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
-auto marsBarycenter = std::make_shared<IO::SDK::Body::CelestialBody>(4, "mars", sun);
+auto marsBarycenter = std::make_shared<IO::SDK::Body::CelestialBody>(4, "mars", sun); // Mars barycenter NAIF ID Codes is 4, sun parameter is the center of motion for mars
 bool isInSOI = earth->IsInSphereOfInfluence(marsBarycenter->ReadEphemeris(IO::SDK::Frames::InertialFrames::GetICRF(), IO::SDK::AberrationsEnum::None, epoch,*sun));
 
 auto fictiveBody = IO::SDK::OrbitalParameters::StateVector(earth, IO::SDK::Math::Vector3D(900000000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 1000.0, 0.0), epoch, IO::SDK::Frames::InertialFrames::GetICRF());
@@ -73,9 +73,9 @@ bool isInSOI2 = earth->IsInSphereOfInfluence(fictiveBody);
 
 ## Check if is in hill sphere
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 auto marsBarycenter = std::make_shared<IO::SDK::Body::CelestialBody>(4, "mars", sun);
 bool isInHS = earth->IsInHillSphere(marsBarycenter->ReadEphemeris(IO::SDK::Frames::InertialFrames::GetICRF(), IO::SDK::AberrationsEnum::None, epoch,*sun));
@@ -86,36 +86,36 @@ bool isInHS2 = earth->IsInHillSphere(fictiveBody);
 
 ## Get radius
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 IO::SDK::Math::Vector3D earthRadius = earth->GetRadius();
 ```
 
 ## Get flattening 
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 double earthFlattening = earth->GetFlattening();
 ```
 
 ## Get angular velocity
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 double earthAngularVelocity = earth->GetAngularVelocity(epoch);
 ```
 
 ## Get sideral rotation period
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 // Then we get sideral rotation period in hours
 double earthSideralRotationPeriod = earth->GetSideralRotationPeriod(epoch).GetHours().count();
@@ -123,10 +123,10 @@ double earthSideralRotationPeriod = earth->GetSideralRotationPeriod(epoch).GetHo
 
 ## Find distance constraint
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
-auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
+auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth); // Moon NAIF ID Codes is 301, earth parameter is the center of motion for moon
 
 auto searchWindow = IO::SDK::Time::Window<IO::SDK::Time::TDB>(IO::SDK::Time::TDB("2007 JAN 1"), IO::SDK::Time::TDB("2007 APR 1"));
 auto results = earth->FindWindowsOnDistanceConstraint(searchWindow,*moon, *earth, IO::SDK::Constraint::GreaterThan(), IO::SDK::AberrationsEnum::None, 400000000.0, IO::SDK::Time::TimeSpan(86400s));
@@ -137,10 +137,10 @@ std::string firstResultEndDate = results[0].GetEndDate().ToString().c_str();
 
 ## Find occultation constraint
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
-auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
+auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth); // Moon NAIF ID Codes is 301, earth parameter is the center of motion for moon
 
 auto searchWindow = IO::SDK::Time::Window<IO::SDK::Time::TDB>(IO::SDK::Time::TDB("2001 DEC 13"), IO::SDK::Time::TDB("2001 DEC 15"));
 auto results = earth->FindWindowsOnOccultationConstraint(searchWindow,*sun, *moon,IO::SDK::OccultationType::Any(), IO::SDK::AberrationsEnum::LT, IO::SDK::Time::TimeSpan(240s));
