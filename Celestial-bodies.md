@@ -28,8 +28,8 @@ double res = IO::SDK::Body::HillSphere(semimajorAxis, eccentricity, majorMass, m
 
 ## Get the hill sphere from celestial body
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 double earthHS = earth->GetHillSphere();
 double sunHS = sun->GetHillSphere(); // std::numeric_limits<double>::infinity()
@@ -37,9 +37,9 @@ double sunHS = sun->GetHillSphere(); // std::numeric_limits<double>::infinity()
 
 ## Get state vector
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 // earth relative to sun
 auto sv = earth->ReadEphemeris(IO::SDK::Frames::InertialFrames::GetICRF(), IO::SDK::AberrationsEnum::None, epoch, *sun);
@@ -50,9 +50,9 @@ auto sv2 = earth->ReadEphemeris(IO::SDK::Frames::InertialFrames::GetICRF(), IO::
 
 ## Get relative state vector
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 auto marsBarycenter = std::make_shared<IO::SDK::Body::CelestialBody>(4, "mars", sun);
 
 auto sv = earth->GetRelativeStatevector(marsBarycenter->ReadEphemeris( IO::SDK::Frames::InertialFrames::GetICRF(), IO::SDK::AberrationsEnum::None, epoch,*sun));
