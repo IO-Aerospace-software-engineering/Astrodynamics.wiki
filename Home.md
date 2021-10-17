@@ -135,6 +135,44 @@ In IO SDK an object could be a celestial body, a spacecraft, an instrument and s
 
 Identifying rules are based on [NAIF ID codes](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/naif_ids.html#NAIF%20Object%20ID%20numbers)
 
+### Barycenters
+* 0           'SOLAR_SYSTEM_BARYCENTER'
+* 0           'SSB'
+* 0           'SOLAR SYSTEM BARYCENTER'
+* 1           'MERCURY_BARYCENTER'
+* 1           'MERCURY BARYCENTER'
+* 2           'VENUS_BARYCENTER'
+* 2           'VENUS BARYCENTER'
+* 3           'EARTH_BARYCENTER'
+* 3           'EMB'
+* 3           'EARTH MOON BARYCENTER'
+* 3           'EARTH-MOON BARYCENTER'
+* 3           'EARTH BARYCENTER'
+* 4           'MARS_BARYCENTER'
+* 4           'MARS BARYCENTER'
+* 5           'JUPITER_BARYCENTER'
+* 5           'JUPITER BARYCENTER'
+* 6           'SATURN_BARYCENTER'
+* 6           'SATURN BARYCENTER'
+* 7           'URANUS_BARYCENTER'
+* 7           'URANUS BARYCENTER'
+* 8           'NEPTUNE_BARYCENTER'
+* 8           'NEPTUNE BARYCENTER'
+* 9           'PLUTO_BARYCENTER'
+* 9           'PLUTO BARYCENTER'
+* 10          'SUN'
+
+### Planets and moons
+> Planet id = barycenter id * 100 + 99   
+> Earth id = 3 * 100 + 99 = 399
+
+> Moon id = barycenter id * 100 + 1   
+> Moon id = 3 * 100 + 1 = 301
+
+### Spacecrafts
+Spacecraft id must be a **negative number**.  
+Don't use spacecraft id already used : https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/naif_ids.html#Spacecraft
+
 # Data
 IO SDK is provided with data files named kernels, frames definition, digital shapes or leapseconds file.
 
@@ -142,5 +180,9 @@ Default data allow you to work with solar system barycenters based on DE440s eph
 
 You can extend SDK capabilities to other bodies by adding more kernels from this [page](https://naif.jpl.nasa.gov/naif/data_generic.html).
 
+To extend or update capabilities you can download new kernels from previous link and copy paste new kernels in yourproject/Data/SolarSytem/
+
 DE440s ephemeris provided with the SDK is time limited from 1849 DEC 26 00:00:00.000 ET  to 2150 JAN 22 00:00:00.000 ET
+
+
 
