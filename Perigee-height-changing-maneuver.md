@@ -84,7 +84,7 @@ auto res = pcm.TryExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogee
 // IsValid must be true
 bool isValid = res.IsValid();
 
-// You can check informations with these methods
+// Check informations
 IO::SDK::Math::Vector3D pcmDeltaV = pcm.GetDeltaV();
 double pcmDeltaVMagnitude = pcmDeltaV.Magnitude();
 double pcmDeltaVX = pcmDeltaV.GetX();
@@ -130,7 +130,7 @@ auto res = pcm.TryExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogee
 // IsValid must be true
 bool isValid = res.IsValid();
 
-// You can check informations with these methods
+// Check informations
 IO::SDK::Math::Vector3D pcmDeltaV = pcm.GetDeltaV();
 double pcmDeltaVMagnitude = pcmDeltaV.Magnitude();
 double pcmDeltaVX = pcmDeltaV.GetX();
