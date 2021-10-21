@@ -17,7 +17,8 @@ auto mtx = IO::SDK::Frames::InertialFrames::GetICRF().ToFrame6x6(IO::SDK::Frames
 double mtxValue = mtx.GetValue(0, 0);
 ```
 
-## How to
+// TODO : Trouver titre + relecture/questions
+## Get transform vector
 ```C++
 IO::SDK::Math::Vector3D vector{1.0, 0.0, 0.0};
 IO::SDK::Frames::BodyFixedFrames earthFrame("IAU_EARTH");
@@ -27,7 +28,7 @@ auto bodyFixedVector = IO::SDK::Frames::InertialFrames::GetICRF().TransformVecto
 // Must go back to original vector
 auto ICRFVector = earthFrame.TransformVector(IO::SDK::Frames::InertialFrames::GetICRF(), bodyFixedVector, IO::SDK::Time::TDB(0.0s));
 
-ASSERT_DOUBLE_EQ(vector.GetX(), ICRFVector.GetX());
-ASSERT_DOUBLE_EQ(vector.GetY(), ICRFVector.GetY());
-ASSERT_DOUBLE_EQ(vector.GetZ(), ICRFVector.GetZ());
+double vectorX = vector.GetX() // Must be equal to ICRFVector.GetX()
+double vectorY = vector.GetY() // Must be equal to ICRFVector.GetY()
+double vectorZ = vector.GetZ() // Must be equal to ICRFVector.GetZ()
 ```
