@@ -25,24 +25,11 @@ engines.push_back(*engine1);
 // Create a perigee height changing maneuver
 IO::SDK::Maneuvers::PerigeeHeightChangingManeuver pcm(engines, prop, 8000000.0);
 
+// Get apogee epoch to define when the perigee height can be changed
 auto apogeeEpoch{s.GetOrbitalParametersAtEpoch()->GetEpoch() + s.GetOrbitalParametersAtEpoch()->GetPeriod() / 2.0};
 
-// Check if can execute, must be after apogeeEpoch
-// TODO Questions
-// -> Pourquoi ces test fonctionneraient-il du coup ?
-// -> Pourquoi on peut 3 secondes après mais pas 10 secondes après ?
-
-//Initialize CanExecute
-ASSERT_FALSE(pcm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogeeEpoch - IO::SDK::Time::TimeSpan(10.0s))));
-
-//Evaluate 3s before
-ASSERT_FALSE(pcm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogeeEpoch - IO::SDK::Time::TimeSpan(3.0s))));
-
-//Evaluate 3s after and must execute
-ASSERT_TRUE(pcm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogeeEpoch + IO::SDK::Time::TimeSpan(3.0s)));
-
-//Evaluate 10s after
-ASSERT_FALSE(pcm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogeeEpoch + IO::SDK::Time::TimeSpan(10.0s))));
+// Check can execute when at apogee
+bool canExecute = pcm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(apogeeEpoch)); // true
 ```
 
 ## Increase perigee height
