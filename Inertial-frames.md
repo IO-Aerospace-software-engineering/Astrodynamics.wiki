@@ -24,11 +24,4 @@ IO::SDK::Frames::BodyFixedFrames earthFrame("IAU_EARTH");
 
 // Change vector from ICRF frame to earth frame
 auto bodyFixedVector = IO::SDK::Frames::InertialFrames::GetICRF().TransformVector(IO::SDK::Frames::BodyFixedFrames("IAU_EARTH"), vector, IO::SDK::Time::TDB(0.0s));
-
-// Must go back to original vector
-auto ICRFVector = earthFrame.TransformVector(IO::SDK::Frames::InertialFrames::GetICRF(), bodyFixedVector, IO::SDK::Time::TDB(0.0s));
-
-double vectorX = vector.GetX() // Must be equal to ICRFVector.GetX()
-double vectorY = vector.GetY() // Must be equal to ICRFVector.GetY()
-double vectorZ = vector.GetZ() // Must be equal to ICRFVector.GetZ()
 ```
