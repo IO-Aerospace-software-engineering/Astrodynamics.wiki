@@ -22,7 +22,7 @@ auto engine1 = s.GetEngine("sn1");
 std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 engines.push_back(*engine1);
 
-// Create a PerigeeHeightChangingManeuver
+// Create a perigee height changing maneuver
 IO::SDK::Maneuvers::PerigeeHeightChangingManeuver pcm(engines, prop, 8000000.0);
 
 auto apogeeEpoch{s.GetOrbitalParametersAtEpoch()->GetEpoch() + s.GetOrbitalParametersAtEpoch()->GetPeriod() / 2.0};
@@ -102,6 +102,8 @@ std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = 
 
 // Create spacecraft
 IO::SDK::Body::Spacecraft::Spacecraft s{-1, "maneuverTest", 1000.0, 3000.0, "mt01", std::move(orbitalParams1)};
+
+// Create integrator and propagator
 IO::SDK::Integrators::VVIntegrator integrator(IO::SDK::Time::TimeSpan(1.0s));
 IO::SDK::Propagators::Propagator prop(s, integrator, IO::SDK::Time::Window(IO::SDK::Time::TDB(100.0s), IO::SDK::Time::TDB(200.0s)));
 
