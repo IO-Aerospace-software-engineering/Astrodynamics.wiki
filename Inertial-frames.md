@@ -18,7 +18,7 @@ double mtxValue = mtx.GetValue(0, 0);
 ```
 
 // TODO : Trouver titre + relecture/questions
-## Get transform vector
+## Transform vector
 ```C++
 IO::SDK::Math::Vector3D vector{1.0, 0.0, 0.0};
 IO::SDK::Frames::BodyFixedFrames earthFrame("IAU_EARTH");
