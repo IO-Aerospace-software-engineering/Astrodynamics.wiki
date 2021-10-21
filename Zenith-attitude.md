@@ -23,6 +23,7 @@ std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 engines.push_back(*engine1);
 
 // Create a zenith attitude
+// If minimumEpoch parameter is passed, it means it must not be executed before this epoch
 IO::SDK::Maneuvers::Attitudes::ZenithAttitude zenith(engines, prop,IO::SDK::Time::TimeSpan(10s));
 zenith.Handle(IO::SDK::Time::TDB("2021-01-01T13:00:00"));
 
@@ -43,7 +44,3 @@ auto orientationCoverageWindowStartDate = s.GetOrientationsCoverageWindow().GetS
 auto orientationCoverageWindowEndDate = s.GetOrientationsCoverageWindow().GetEndDate();
 auto orientationCoverageWindowDuration = s.GetOrientationsCoverageWindow().GetLength().GetSeconds().count();
 ```
-
-// TODO : Est-ce que la partie check informations fait sens ?
-
-// TODO : Dois-je faire GetOrientationNotBeforeEpoch ? Ou c'est un peu la même approche au final ? Du mal à voir la distinction
