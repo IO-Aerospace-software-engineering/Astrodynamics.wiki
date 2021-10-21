@@ -29,7 +29,6 @@ auto apogeeEpoch{s.GetOrbitalParametersAtEpoch()->GetEpoch() + s.GetOrbitalParam
 
 // Check if can execute, must be after apogeeEpoch
 // TODO Questions
-// -> CanExecute renvoi toujours true ?
 // -> Pourquoi ces test fonctionneraient-il du coup ?
 // -> Pourquoi on peut 3 secondes après mais pas 10 secondes après ?
 
