@@ -17,12 +17,12 @@ auto mtx = IO::SDK::Frames::InertialFrames::GetICRF().ToFrame6x6(IO::SDK::Frames
 double mtxValue = mtx.GetValue(0, 0);
 ```
 
-// TODO : Trouver titre + relecture/questions
-## Transform vector
+## Change vector from frame to another frame
 ```C++
 IO::SDK::Math::Vector3D vector{1.0, 0.0, 0.0};
 IO::SDK::Frames::BodyFixedFrames earthFrame("IAU_EARTH");
 
+// Change vector from ICRF frame to earth frame
 auto bodyFixedVector = IO::SDK::Frames::InertialFrames::GetICRF().TransformVector(IO::SDK::Frames::BodyFixedFrames("IAU_EARTH"), vector, IO::SDK::Time::TDB(0.0s));
 
 // Must go back to original vector
