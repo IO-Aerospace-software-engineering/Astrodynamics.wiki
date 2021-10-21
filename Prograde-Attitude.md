@@ -1,4 +1,4 @@
-## Get and use orientation of prograde attitude
+## Get and use orientation of prograde attitude (following speed vector)
 ```C++
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth");
 
