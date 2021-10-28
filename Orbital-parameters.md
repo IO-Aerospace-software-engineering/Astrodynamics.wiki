@@ -6,8 +6,10 @@
 	frame (Frame type)  
 ```C++
 const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth");
-std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(1.0, 2.0, 3.0), IO::SDK::Math::Vector3D(4.0, 5.0, 6.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
-	
+IO::SDK::Time::TDB epoch = IO::SDK::Time::TDB(100.0s);
+IO::SDK::Frames frame = IO::SDK::Frames::InertialFrames::GetICRF();
+
+std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(1.0, 2.0, 3.0), IO::SDK::Math::Vector3D(4.0, 5.0, 6.0), epoch, frame);	
 ```
 
 
