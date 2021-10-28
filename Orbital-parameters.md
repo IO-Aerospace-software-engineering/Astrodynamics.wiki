@@ -1,4 +1,3 @@
-# OrbitalParameters
 
 ## Create a new OrbitalParameters
  To Construct a new Orbital Parameters object you need 3 parameters:  
