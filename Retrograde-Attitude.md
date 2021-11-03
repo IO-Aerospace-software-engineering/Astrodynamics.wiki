@@ -19,7 +19,7 @@ std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
-// Create RetrogradeAttitude , link them to the propagator and activate
+// Create RetrogradeAttitude , link to the propagator and activate
 auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
 IO::SDK::Maneuvers::Attitudes::RetrogradeAttitude retrograde(engines, prop, attitudeHoldDuration);
 prop.SetStandbyManeuver(&retrograde);
@@ -57,7 +57,7 @@ std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
-// Create RetrogradeAttitude, link them to the propagator and activate
+// Create RetrogradeAttitude, link to the propagator and activate
 auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
 auto minimumEpoch = IO::SDK::Time::TDB("2021-01-01T13:00:10");
 IO::SDK::Maneuvers::Attitudes::RetrogradeAttitude retrograde(engines, prop, minimumEpoch, attitudeHoldDuration);
