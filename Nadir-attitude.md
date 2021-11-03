@@ -71,13 +71,17 @@ prop.SetStandbyManeuver(&nadir);
 
 prop.Propagate();
 
+// Get orientation and others data
 auto orientation = s.GetOrientation(minimumEpoch, attitudeHoldDuration, IO::SDK::Frames::InertialFrames::GetICRF());
 
-ASSERT_DOUBLE_EQ(0.0, nadir.GetDeltaV().Magnitude());
-ASSERT_EQ(IO::SDK::Frames::InertialFrames::GetICRF(), orientation.GetFrame());
+auto nadirDeltaV = nadir.GetDeltaV();
+double nadirDeltaVMagnitude = nadirDeltaV.Magnitude();
+
+auto orientationFrame = orientation.GetFrame(); // IO::SDK::Frames::InertialFrames::GetICRF();
 auto newVector = s.Front.Rotate(orientation.GetQuaternion());
-ASSERT_EQ(IO::SDK::Math::Vector3D(-0.99993305495633489, -0.011570075554179438, 0.0), newVector);
-ASSERT_EQ(IO::SDK::Time::TDB("2021-01-01T13:00:00"), s.GetOrientationsCoverageWindow().GetStartDate());
-ASSERT_EQ(IO::SDK::Time::TDB("2021-01-01T13:00:20"), s.GetOrientationsCoverageWindow().GetEndDate());
-ASSERT_EQ(IO::SDK::Time::TimeSpan(20s).GetSeconds().count(), s.GetOrientationsCoverageWindow().GetLength().GetSeconds().count());
+
+auto sOrientationsCoverageWindow = s.GetOrientationsCoverageWindow();
+auto sOrientationsCoverageWindowStartDate = sOrientationsCoverageWindow.GetStartDate();
+auto sOrientationsCoverageWindowEndDate = sOrientationsCoverageWindow.GetEndDate();
+auto sOrientationsCoverageWindowLengthSeconds = sOrientationsCoverageWindow.GetLength().GetSeconds();
 ```
