@@ -66,7 +66,7 @@ double acmDeltaVY = acmDeltaV.GetY();
 double acmDeltaVZ = acmDeltaV.GetZ();
 ```
 
-## Decrease perigee height
+## Decrease apogee height
 ```C++
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
 
@@ -81,7 +81,7 @@ IO::SDK::Body::Spacecraft::Spacecraft s{-1, "maneuverTest", 1000.0, 3000.0, "mt0
 s.AddFuelTank("ft1", 1000.0, 900.0);
 s.AddEngine("sn1", "eng1", "ft1", {1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, 450.0, 50.0);
 
-// Prepare engines list with only spacecraft to use them in PerigeeHeightChangingManeuver below
+// Prepare engines list with only spacecraft to use them in ApogeeHeightChangingManeuver below
 std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
@@ -92,7 +92,7 @@ prop.AddStateVector(IO::SDK::OrbitalParameters::StateVector(earth, IO::SDK::Math
 // Create ApogeeHeightChangingManeuver 
 IO::SDK::Maneuvers::ApogeeHeightChangingManeuver acm(engines, prop, 6678000.0);
 
-// TryExecute should decrease perigee height
+// TryExecute should decrease apogee height
 acm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(IO::SDK::Time::TDB(80.0s)));
 auto res = acm.TryExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(IO::SDK::Time::TDB(100.1s)));
 
