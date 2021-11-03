@@ -1,4 +1,4 @@
-## Get and use orientation of nadir attitude
+## Get and use orientation of NadirAttitude
 
 ```C++
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
@@ -15,12 +15,12 @@ IO::SDK::Body::Spacecraft::Spacecraft s{-1, "maneuverTest", 1000.0, 3000.0, "mt0
 s.AddFuelTank("ft1", 1000.0, 900.0);
 s.AddEngine("sn1", "eng1", "ft1", {1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, 450.0, 50.0);
 
-// Prepare engines list with only spacecraft to use them in Nadir attitude below
+// Prepare engines list with only spacecraft to use them in NadirAttitude below
 std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
-// Create Nadir attitude, link them to the propagator and activate
+// Create NadirAttitude, link them to the propagator and activate
 auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
 IO::SDK::Maneuvers::Attitudes::NadirAttitude nadir(engines, prop, attitudeHoldDuration);
 prop.SetStandbyManeuver(&nadir);
@@ -42,7 +42,7 @@ auto sOrientationsCoverageWindowEndDate = sOrientationsCoverageWindow.GetEndDate
 auto sOrientationsCoverageWindowLengthSeconds = sOrientationsCoverageWindow.GetLength().GetSeconds();
 ```
 
-## Get and use minimum epoch orientation of nadir attitude
+## Get and use minimum epoch orientation of NadirAttitude
 ```C++
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
 
@@ -58,12 +58,12 @@ IO::SDK::Body::Spacecraft::Spacecraft s{-1, "maneuverTest", 1000.0, 3000.0, "mt0
 s.AddFuelTank("ft1", 1000.0, 900.0);
 s.AddEngine("sn1", "eng1", "ft1", {1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}, 450.0, 50.0);
 
-// Prepare engines list with only spacecraft to use them in Nadir attitude below
+// Prepare engines list with only spacecraft to use them in NadirAttitude below
 std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
-// Create Nadir attitude with a minimumEpoch parameter, link them to the propagator and activate
+// Create NadirAttitude with a minimumEpoch parameter, link them to the propagator and activate
 auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
 auto minimumEpoch = IO::SDK::Time::TDB("2021-01-01T13:00:10");
 IO::SDK::Maneuvers::Attitudes::NadirAttitude nadir(engines, prop, minimumEpoch, attitudeHoldDuration);
