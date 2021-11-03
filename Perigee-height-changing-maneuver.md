@@ -1,7 +1,6 @@
 ## Check if PerigeeHeightChangingManeuver can execute
 ```C++
-// Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); 
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
 
 // Create orbital parameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6800000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 9000.0, 0.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
