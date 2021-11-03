@@ -27,7 +27,7 @@ prop.SetStandbyManeuver(&retrograde);
 prop.Propagate();
 
 // Get orientation and others data
-auto orientation = s.GetOrientation(IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Time::TimeSpan(10s), IO::SDK::Frames::InertialFrames::GetICRF());
+auto orientation = s.GetOrientation(IO::SDK::Time::TDB("2021-01-01T13:00:00"), attitudeHoldDuration, IO::SDK::Frames::InertialFrames::GetICRF());
 
 auto retrogradeDeltaV = retrograde.GetDeltaV();
 double retrogradeDeltaVMagnitude = retrogradeDeltaV.Magnitude();
@@ -66,7 +66,7 @@ prop.SetStandbyManeuver(&retrograde);
 prop.Propagate();
 
 // Get orientation and others data
-auto orientation = s.GetOrientation(IO::SDK::Time::TDB("2021-01-01T13:00:10"), IO::SDK::Time::TimeSpan(10s), IO::SDK::Frames::InertialFrames::GetICRF());
+auto orientation = s.GetOrientation(minimumEpoch, attitudeHoldDuration, IO::SDK::Frames::InertialFrames::GetICRF());
 
 auto retrogradeDeltaV = retrograde.GetDeltaV();
 double retrogradeDeltaVMagnitude = retrogradeDeltaV.Magnitude();
