@@ -31,7 +31,7 @@
     double longitude = 1.00;
     double latitude = 1.00;
     double altitude = 1.00;
-    auto RectangularCoodinateSystem = IO::SDK::CoordinateSystem::Planetographic( longitude, latitude,  altitude)
+    auto PlanetographicCoodinateSystem = IO::SDK::CoordinateSystem::Planetographic( longitude, latitude,  altitude)
 ```
 
 ## Latitudinal
@@ -40,7 +40,7 @@
     double longitude = 1.00;
     double latitude = 1.00;
     double radius = 1.00;
-    auto RectangularCoodinateSystem = IO::SDK::CoordinateSystem::Latitudinal( longitude,  latitude,  radius)
+    auto LatitudinalCoodinateSystem = IO::SDK::CoordinateSystem::Latitudinal( longitude,  latitude,  radius)
 ```
 
 ## Geodetic
@@ -49,7 +49,7 @@
     double longitude = 1.00;
     double latitude = 1.00;
     double altitude = 1.00;
-    auto RectangularCoodinateSystem = IO::SDK::CoordinateSystem::Geodetic( longitude, latitude,  altitude)
+    auto GeodeticCoodinateSystem = IO::SDK::CoordinateSystem::Geodetic( longitude, latitude,  altitude)
 ```
 
 ## HorizontalCoordinates
@@ -58,7 +58,7 @@
     double azimuth = 1.00;
     double elevation = 1.00;
     double altitude = 1.00;
-    auto RectangularCoodinateSystem = IO::SDK::CoordinateSystem::HorizontalCoordinates(azimuth, elevation, altitude)
+    auto HorizontalCoodinateSystem = IO::SDK::CoordinateSystem::HorizontalCoordinates(azimuth, elevation, altitude)
 ```
 
 ## RADec
@@ -67,5 +67,5 @@
     double ra = 1.00;
     double dec = 1.00;
     double range = 1.00;
-    auto RectangularCoodinateSystem = IO::SDK::CoordinateSystem::RADec( ra, dec, range)
+    auto RADecCoodinateSystem = IO::SDK::CoordinateSystem::RADec( ra, dec, range)
 ```
