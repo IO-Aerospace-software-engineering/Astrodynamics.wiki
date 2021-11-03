@@ -20,7 +20,7 @@ std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
-// Create NadirAttitude, link them to the propagator and activate
+// Create NadirAttitude, link to the propagator and activate
 auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
 IO::SDK::Maneuvers::Attitudes::NadirAttitude nadir(engines, prop, attitudeHoldDuration);
 prop.SetStandbyManeuver(&nadir);
@@ -63,7 +63,7 @@ std::vector<IO::SDK::Body::Spacecraft::Engine> engines;
 auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
-// Create NadirAttitude with a minimumEpoch parameter, link them to the propagator and activate
+// Create NadirAttitude with a minimumEpoch parameter, link to the propagator and activate
 auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
 auto minimumEpoch = IO::SDK::Time::TDB("2021-01-01T13:00:10");
 IO::SDK::Maneuvers::Attitudes::NadirAttitude nadir(engines, prop, minimumEpoch, attitudeHoldDuration);
