@@ -30,7 +30,7 @@ prop.SetStandbyManeuver(&toward);
 prop.Propagate();
 
 // Get orientation and others data
-auto orientation = s.GetOrientation(IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Time::TimeSpan(10s), IO::SDK::Frames::InertialFrames::GetICRF());
+auto orientation = s.GetOrientation(IO::SDK::Time::TDB("2021-01-01T13:00:00"), attitudeHoldDuration, IO::SDK::Frames::InertialFrames::GetICRF());
 
 auto towardDeltaV = toward.GetDeltaV();
 double towardDeltaVMagnitude = towardDeltaV.Magnitude();
@@ -63,18 +63,16 @@ auto engine1 = s.GetEngine("sn1");
 engines.push_back(*engine1);
 
 // Create TowardObjectAttitude, link them to the propagator and activate
-IO::SDK::Maneuvers::Attitudes::TowardObjectAttitude toward(engines, prop,IO::SDK::Time::TDB("2021-01-01T13:00:10"),IO::SDK::Time::TimeSpan(10s), *moon);
+auto attitudeHoldDuration = IO::SDK::Time::TimeSpan(10s);
+auto targetBody = *moon;
+auto minimumEpoch = IO::SDK::Time::TDB("2021-01-01T13:00:10");
+IO::SDK::Maneuvers::Attitudes::TowardObjectAttitude toward(engines, prop, minimumEpoch, attitudeHoldDuration, targetBody);
 prop.SetStandbyManeuver(&toward);
 
 prop.Propagate();
 
-/*
-auto orientationFrame = orientation.GetFrame(); // IO::SDK::Frames::InertialFrames::GetICRF()
-auto newVector = s.Front.Rotate(orientation.GetQuaternion());
-*/
-
 // Get orientation and others data
-auto orientation = s.GetOrientation(IO::SDK::Time::TDB("2021-01-01T13:00:10"), IO::SDK::Time::TimeSpan(10s), IO::SDK::Frames::InertialFrames::GetICRF());
+auto orientation = s.GetOrientation(minimumEpoch , attitudeHoldDuration, IO::SDK::Frames::InertialFrames::GetICRF());
 
 auto towardDeltaV = toward.GetDeltaV();
 double towardDeltaVMagnitude = towardDeltaV.Magnitude();
