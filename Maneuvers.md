@@ -190,7 +190,7 @@ After executing a maneuver you can check the result validity
     bool validity = res.IsValid());
 ```
 
-### Check if maneuver wase executed too early
+### Check if maneuver was executed too early
 After executing a maneuver you can check if it wase executed too early
 
 ```C++
