@@ -74,7 +74,7 @@ double eqMeanAnomaly = eq.GetMeanAnomaly();
 
 ## Get ISS mean anomaly
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth");
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
 
 // Keplerian elements
 double ecc = 8.258860265483704E-04;
@@ -96,4 +96,32 @@ double L = m0 + argp + node;
 IO::SDK::OrbitalParameters::EquinoctialElements eq(earth, t0, a, h, k, p2, q, L, 0.0, 0.0, -IO::SDK::Constants::PI2, IO::SDK::Constants::PI2, IO::SDK::Frames::InertialFrames::GetICRF());
 
 auto m0Res = eq.GetMeanAnomaly();
+```
+
+## Trajectory type
+```C++
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+
+// Keplerian elements
+double ecc = 0.5;
+double a = 7136635.456;
+double argp = 20.0 * rpd_c();
+double node = 45.0 * rpd_c();
+double inc = 60.0 * IO::SDK::Constants::DEG_RAD;
+double m0 = 10.0 * rpd_c();
+IO::SDK::Time::TDB t0{60000000.0s};
+
+// Equinoctial elements
+double h = ecc * sin(argp + node); // g
+double k = ecc * cos(argp + node); // f
+double p2 = tan(inc / 2.0) * sin(node); // k
+double q = tan(inc / 2.0) * cos(node); // h
+double L = m0 + argp + node;
+
+// Create EquinoctialElements
+IO::SDK::OrbitalParameters::EquinoctialElements eq(earth, t0, a, h, k, p2, q, L, 0.0, 0.0, -IO::SDK::Constants::PI2, IO::SDK::Constants::PI2, IO::SDK::Frames::InertialFrames::GetICRF());
+
+bool eqIsElliptical = eq.IsElliptical();
+bool eqIsParabolic = eq.IsParabolic();
+bool eqIsHyperbolic = eq.IsHyperbolic();
 ```
