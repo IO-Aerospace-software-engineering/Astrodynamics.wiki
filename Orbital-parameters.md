@@ -209,7 +209,7 @@ std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = s
 
 auto epoch = IO::SDK::Time::TDB(100.0s);
 
-double eccentricAnomaly = orbitalParams.GetEccentricAnomaly(epoche) ;
+double eccentricAnomaly = orbitalParams.GetEccentricAnomaly(epoch) ;
 ```
 ## Get Mean Anomaly at specific epoch
 param epoch 
@@ -220,7 +220,7 @@ std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = s
 
 auto epoch = IO::SDK::Time::TDB(100.0s);
 
-double meanAnomaly = orbitalParams.GetMeanAnomaly(epoche) ;
+double meanAnomaly = orbitalParams.GetMeanAnomaly(epoch) ;
 ```
 ## Get True Anomaly at specific epoch
 param epoch 
@@ -231,7 +231,7 @@ std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = s
 
 auto epoch = IO::SDK::Time::TDB(100.0s);
 
-double trueAnomaly = orbitalParams.GetTrueAnomaly(epoche) ;
+double trueAnomaly = orbitalParams.GetTrueAnomaly(epoch) ;
 ```
 ## Get Frame
 return  IO::SDK::Frames::Frames object
