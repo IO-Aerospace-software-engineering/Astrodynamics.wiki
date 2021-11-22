@@ -1,3 +1,0 @@
-# Linux installation
-
-# Windows installation
