@@ -58,11 +58,10 @@ In this quick start we suggest you to use [cross plateform approach](https://cod
 
 ## Before to start to use the SDK you have to read these chapters:
 [Standards](https://github.com/IO-Aerospace-software-engineering/SDK/wiki/Standards)
+
 [Data](https://github.com/IO-Aerospace-software-engineering/SDK/wiki/Data)
 
-## Use the SDK
-
-In this example we will create a small program that will compute ISS orbital period from TLE(two lines elements), earth Hill sphere and angle between two vectors. 
+## Quick start
 
 1. Ensure your CMake projet contains at least these parameters :
     ```CMAKE
