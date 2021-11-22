@@ -56,6 +56,9 @@ In this quick start we suggest you to use [cross plateform approach](https://cod
                 | IO.SDK.lib
     ```
 
+## Before to start to use the SDK you have to read these chapters:
+[Standards](https://github.com/IO-Aerospace-software-engineering/SDK/wiki/Standards)
+[Data](https://github.com/IO-Aerospace-software-engineering/SDK/wiki/Data)
 
 ## Use the SDK
 
@@ -87,46 +90,6 @@ In this example we will create a small program that will compute ISS orbital per
 2. Create a main.cpp file in project root folder.
 
 3. Create program in main.cpp file :
-    ```C++
-    #include <memory>
-    #include <iostream>
-    #include <string>
-
-    //IO SDK headers to include
-    #include <TLE.h>
-    #include <Vector3D.h>
-    #include <CelestialBody.h>    
-
-    int main(int, char **)
-    {
-        //1. Compute ISS orbital period from two lines elements
-        auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
-        auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
-        std::string lines[3]{"ISS", "1 25544U 98067A   21020.53488036  .00016717  00000-0  10270-3 0  9054", "2 25544  51.6423 353.0312 0000493 320.8755  39.2360 15.49309423 25703"};
-        IO::SDK::OrbitalParameters::TLE tle(earth, lines);
-
-        double period = tle.GetPeriod().GetSeconds().count();
-        std::cout << "ISS orbital period is :" << period << std::endl;
-
-        //2. Get the Earth Hill sphere
-        double hillSphereRadius = earth->GetHillSphere();
-        std::cout << "the earth Hill sphere radius is :" << hillSphereRadius << std::endl;
-
-        //3. Compute angle between two vectors
-        IO::SDK::Math::Vector3D v1(1.0, 0.0, 0.0);
-        IO::SDK::Math::Vector3D v2(0.0, 1.0, 0.0);
-        std::cout << "Angle between v1 and v2 is :" << v1.GetAngle(v2) << std::endl;
-    }
-    ```
-4. Run your application, you should have these outputs :
-    ```CMD
-    ISS orbital period is :5576.68
-    the earth's Hill sphere radius is :1.4716e+09
-    Angle between v1 and v2 is :1.5708
-    ```
-    Remark : All values are expressed in international system of units (meter, second, radian, m/s, ...)
-
-# Quick start
 ```C++
     #include <memory>
     #include <string>
