@@ -1,4 +1,3 @@
-# Data
 IO SDK is provided with data files named kernels, frames definition, digital shapes or leapseconds file.
 
 Default data allow you to work with solar system barycenters based on DE440s ephemeris, Earth ITRF93 and the moon.
