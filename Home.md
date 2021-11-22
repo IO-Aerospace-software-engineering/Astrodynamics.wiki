@@ -277,9 +277,8 @@ In this example we will create a small program that will compute ISS orbital per
     }
 ```
 
-***
+Run your application, if you read launch windows, maneuvers, occultations and fov windows variables you will retrieve these informations :
 
-Run your application, if you read launch windows, maneuvers, occultations and fov windows you will retrieve these informations :
 ```CMD
     ========================================Launch Window 0 ========================================
     Launch epoch :2021-03-03 23:09:15.829809 (UTC)
@@ -338,7 +337,7 @@ Run your application, if you read launch windows, maneuvers, occultations and fo
     Opportunity start at :2021-03-04 01:21:23.355170 (TDB)
     Opportunity end at :2021-03-04 04:33:14.824913 (TDB)
 ```
-    Remark : If unspecified, all values are expressed in international system of units (meter, second, radian, m/s, ...)
+Remark : If unspecified, all values are expressed in international system of units (meter, second, radian, m/s, ...)
 
 # Standards
 ## System of units
