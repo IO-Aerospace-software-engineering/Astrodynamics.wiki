@@ -24,7 +24,7 @@ IO::SDK::Body::Spacecraft::Spacecraft spc(-12, "spc12", 1000.0, 3000.0, "missGra
 auto force = gravityForce.Apply(spc, *dynamic_cast<IO::SDK::OrbitalParameters::StateVector *>(spc.GetOrbitalParametersAtEpoch().get()));
 ```
 
-## Apply gravity force to body with satellites
+## Apply gravity force from N-bodies
 ```C++
 
 IO::SDK::Integrators::Forces::GravityForce gravityForce;
