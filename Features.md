@@ -21,17 +21,36 @@
 * Get standard gravitational parameter
 * Get orbital parameters at epoch
 * Get ephemeris
-* Find Windows where a numerical constraint occurs
-* Find Windows when occultation occurs
+* Get dry operating mass
 * Get sub observer point
 * Get sub solar point
 * Define orientation by quaternion
+* Get orientation
+* Define ephemeris
+* Get ephemeris
 * Get orientation windows coverage
 * Get spacecraft's clock
-* Get ephemeris
 * Add an instrument with circular, rectangular or elliptical field of view
-* Add a fuel tank
+* Add fuel tank
 * Add engine
 * Add payload
 * Release payload
-* Get dry operating mass
+* Find Windows where a numerical constraint occurs
+* Find Windows when occultation occurs
+
+# Coordinates
+* Cylindrical
+* Geodetic
+* Horizontal
+* Latitudinal
+* Planetographic
+* Right ascension declination
+* Rectangular
+* Spherical
+
+#Frames
+* Body fixed frames
+* Inertial frames
+* Site frames
+* Spacecraft frames
+* Instrument frames
