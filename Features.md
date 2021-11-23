@@ -12,7 +12,7 @@
 * Get polar and equatorial radius
 * Get flattening
 * Get angular velocity
-* Get Sideral rotation period
+* Get sideral rotation period
 * Find Windows where a numerical constraint occurs
 * Find Windows when occultation occurs
 
@@ -81,4 +81,24 @@
 * Fuel burned
 * Linking maneuvers
 
+# Math
+* Matrix
+* Quaternion
+* Vector
 
+# Orbital parameters
+* Conic orbital parameters
+* Equinoctial orbital parameters
+* State vector
+* Two lines elements
+
+# Orbital parameters operations
+* Get center of motion
+* Get epoch
+* Get period
+* Get time to true anomaly
+* Get time to mean anomaly
+* Get mean motion
+* Get specific angular momentum
+* Get state vector
+* Get orbit shape (Elliptical, Parabolic, Hyperbolic, Circular)
