@@ -13,8 +13,8 @@
 * Get flattening
 * Get angular velocity
 * Get sideral rotation period
-* Find Windows where a numerical constraint occurs
-* Find Windows when occultation occurs
+* Find Windows when a numerical constraint occurs
+* Find Windows when an occultation occurs
 
 # Spacecraft
 * Get mass
