@@ -48,9 +48,37 @@
 * Rectangular
 * Spherical
 
-#Frames
+# Frames
 * Body fixed frames
 * Inertial frames
 * Site frames
 * Spacecraft frames
 * Instrument frames
+
+# Instruments
+* Field of view
+* Boresight
+* Find windows where an object is in field of view
+
+# Integrators
+* TLE
+* Verlet-Velocity
+
+#Maneuvers
+* Get launch windows
+* Apogee height changing
+* Perigee height changing
+* Apsidal alignement
+* Combined maneuver (plane alignment + semi major axis)
+* Plane changing
+* Phasing
+* Maneuver windows
+* Thrust windows
+* Delta V
+* Spacecraft orientation
+* Thrust duration
+* Define engines involved in maneuver
+* Fuel burned
+* Linking maneuvers
+
+
