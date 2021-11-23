@@ -31,9 +31,9 @@
 * Get orientation windows coverage
 * Get spacecraft's clock
 * Add an instrument with circular, rectangular or elliptical field of view
-* Add fuel tank
-* Add engine
-* Add payload
+* Add and configure fuel tank
+* Add and configure engine
+* Add and configure payload
 * Release payload
 * Find Windows where a numerical constraint occurs
 * Find Windows when occultation occurs
