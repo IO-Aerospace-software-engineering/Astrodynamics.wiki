@@ -70,7 +70,7 @@
 * TLE
 * Verlet-Velocity
 
-#Maneuvers
+# Maneuvers
 * Get launch windows
 * Apogee height changing
 * Perigee height changing
