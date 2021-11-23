@@ -102,3 +102,15 @@
 * Get specific angular momentum
 * Get state vector
 * Get orbit shape (Elliptical, Parabolic, Hyperbolic, Circular)
+* Get Keplerian elements
+* Get true anomaly
+* Get eccentric anomaly
+* Get linked frame
+* Get perigee vector
+* Get apogee vector
+* Get ascending node vector
+* Convert to RA-Dec
+* Get velocity at perigee
+* Get velocity at apogee
+* Get mean longitude
+* Get true longitude
