@@ -38,6 +38,12 @@
 * Find Windows where a numerical constraint occurs
 * Find Windows when occultation occurs
 
+# Aberrations
+* Converged Newtonian light time correction
+* Planetary aberration
+* Stellar aberration
+* Transmission from observer
+
 # Coordinates
 * Cylindrical
 * Geodetic
@@ -114,3 +120,21 @@
 * Get velocity at apogee
 * Get mean longitude
 * Get true longitude
+
+# Propagator
+* Set a propagator based on custom integrator
+
+# Site
+* Get state vector
+* Get illumination parameters (Emission angle, Phase angle, Incidence angle)
+* Find by day windows
+* Find by night windows
+* Find windows on illumination constraints
+* Get horizontal coordinates to body from site
+
+# Time
+* TDB
+* UTC
+* Converter UTC <=> TDB
+* Converter Spacecraft clock <=> TDB/UTC
+
