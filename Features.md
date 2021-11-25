@@ -20,7 +20,6 @@
 * Get mass
 * Get standard gravitational parameter
 * Get orbital parameters at epoch
-* Get ephemeris
 * Get dry operating mass
 * Get sub observer point
 * Get sub solar point
