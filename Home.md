@@ -2,7 +2,7 @@
 
 IO SDK is an astrodynamic framework based on the JPL Spice framework.
 
-# Installation
+# Quick start
 ## Download SDK
 Download the latest Linux or Windows release :
 [Releases](https://github.com/IO-Aerospace-software-engineering/SDK/releases)
@@ -14,37 +14,37 @@ At this stage we assume that you have mastered your development environment but 
 
 In this quick start we suggest you to use [cross plateform approach](https://code.visualstudio.com/docs/cpp/cmake-linux) with CMake.
 
-## Install the SDK on Linux
+## Install from binaries
+### On Linux
 
 1. Create a cmake project
 
-2. Extract **Includes** folder from archive IO-Toolkit-Linux-vx.x.xx-x to the root folder.
+2. Extract **Includes** folder from archive IO-Toolkit-Linux-vx.x.xx-x to folder /usr/local/include/IO/.
 
 3. Extract **Data** and **Templates** folders from archive IO-Toolkit-Linux-vx.x.xx-x to your executable build folder.
 
 4. You should have :
     ```
-    SdkProject
-        | Includes
+    YourProject
         | build
            | Data
            | Template
     ```
-5. Copy **libIO.SDK.so<span>** to /usr/lib/
+5. Copy **libIO.SDK.so<span>** to /usr/local/lib/
 
-## Install the SDK on Windows
+### On Windows
 
 1. Create a cmake project
 
 2. From the dll package you just downloaded
    - Copy **Includes** folder at the root of the project
-   - Copy **IO.SDK.dll** and **IO.SDK.lib** in the build folder and in the Debug folder
+   - Copy **IO.SDK.dll** and **IO.SDK.lib** in the build folder and in the Debug folder. You can also copy the library in parent folder and configure your linker to use the relative path of the library
    - Copy folders : **Data** and **Template** in the Debug folder\ 
 
     You should have a folder tree like below
 
     ```
-    SdkProject
+    YourProject
         | Includes
         | build
             | IO.SDK.dll
@@ -56,14 +56,39 @@ In this quick start we suggest you to use [cross plateform approach](https://cod
                 | IO.SDK.lib
     ```
 
-## Before to start to use the SDK you have to read these chapters:
-[Standards](https://github.com/IO-Aerospace-software-engineering/SDK/wiki/Standards)
+## Build and install from source code
+    
+```bash
+#Clone project    
+git clone https://github.com/IO-Aerospace-software-engineering/SDK.git
 
-[Data](https://github.com/IO-Aerospace-software-engineering/SDK/wiki/Data)
+#Go into directory
+cd SDK
 
-## Quick start
+#Create build directory    
+mkdir build_release
 
-1. Ensure your CMake projet contains at least these parameters :
+#Go into build directory
+cd build_release
+
+#Configure Cmake project
+cmake -DCMAKE_BUILD_TYPE=Release ..
+
+#Build porject
+#-j 4 option is used to define how many threads could be used to compile project, is this example will use 4 threads
+cmake --build . --config Release --target IO.SDK -j 4
+
+#Install libraries and includes
+#This command must be executed with admin rights
+cmake --install IO.SDK
+```
+
+    
+## Use the SDK
+
+In this example we will create a small program to compute maneuvers required to join another spacecraft from earth surface
+
+1. (Execute this step only with binary installation) Ensure your CMake projet contains at least these parameters :
     ```CMAKE
     cmake_minimum_required(VERSION 3.18.0)
     project(MyApp VERSION 0.1.0)
@@ -86,10 +111,10 @@ In this quick start we suggest you to use [cross plateform approach](https://cod
     endif ()
     ```
 
-2. Create a main.cpp file in project root folder.
+2. Create a main.cpp file your project folder.
 
 3. Create program in main.cpp file :
-```C++
+    ```C++
     #include <memory>
     #include <string>
     #include <iostream>
@@ -237,11 +262,9 @@ In this quick start we suggest you to use [cross plateform approach](https://cod
         auto fovWindows = spacecraft.GetInstrument(600)->FindWindowsWhereInFieldOfView(IO::SDK::Time::Window<IO::SDK::Time::TDB>(startDatePropagator, spacecraft.GetOrientationsCoverageWindow().GetEndDate()), *moon, IO::SDK::Time::TimeSpan(300s), IO::SDK::AberrationsEnum::LT);
 
     }
-```
-
-Run your application, if you read launch windows, maneuvers, occultations and fov windows variables you will retrieve these informations :
-
-```CMD
+    ```
+4. Run your application, if you read launch windows, maneuvers, occultations and fov windows you will retrieve these informations :
+    ```CMD
     ========================================Launch Window 0 ========================================
     Launch epoch :2021-03-03 23:09:15.829809 (UTC)
     Inertial azimuth :47.0059 °
@@ -298,66 +321,5 @@ Run your application, if you read launch windows, maneuvers, occultations and fo
 
     Opportunity start at :2021-03-04 01:21:23.355170 (TDB)
     Opportunity end at :2021-03-04 04:33:14.824913 (TDB)
-```
-Remark : If unspecified, all values are expressed in international system of units (meter, second, radian, m/s, ...)
-
-# Standards
-## System of units
-All inputs and outputs values are expressed in [international system of units](https://en.wikipedia.org/wiki/International_System_of_Units)
-
-## Identifying object
-In IO SDK an object could be a celestial body, a spacecraft, an instrument and some methods require object id to perform operation.
-
-Identifying rules are based on [NAIF ID codes](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/naif_ids.html#NAIF%20Object%20ID%20numbers)
-
-### Barycenters
-* 0           'SOLAR_SYSTEM_BARYCENTER'
-* 0           'SSB'
-* 0           'SOLAR SYSTEM BARYCENTER'
-* 1           'MERCURY_BARYCENTER'
-* 1           'MERCURY BARYCENTER'
-* 2           'VENUS_BARYCENTER'
-* 2           'VENUS BARYCENTER'
-* 3           'EARTH_BARYCENTER'
-* 3           'EMB'
-* 3           'EARTH MOON BARYCENTER'
-* 3           'EARTH-MOON BARYCENTER'
-* 3           'EARTH BARYCENTER'
-* 4           'MARS_BARYCENTER'
-* 4           'MARS BARYCENTER'
-* 5           'JUPITER_BARYCENTER'
-* 5           'JUPITER BARYCENTER'
-* 6           'SATURN_BARYCENTER'
-* 6           'SATURN BARYCENTER'
-* 7           'URANUS_BARYCENTER'
-* 7           'URANUS BARYCENTER'
-* 8           'NEPTUNE_BARYCENTER'
-* 8           'NEPTUNE BARYCENTER'
-* 9           'PLUTO_BARYCENTER'
-* 9           'PLUTO BARYCENTER'
-* 10          'SUN'
-
-### Planets and moons
-> Planet id = barycenter id * 100 + 99   
-> Earth id = 3 * 100 + 99 = 399
-
-> Moon id = barycenter id * 100 + 1   
-> Moon id = 3 * 100 + 1 = 301
-
-### Spacecrafts
-Spacecraft id must be a **negative number**.  
-Don't use spacecraft id already used : https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/naif_ids.html#Spacecraft
-
-# Data
-IO SDK is provided with data files named kernels, frames definition, digital shapes or leapseconds file.
-
-Default data allow you to work with solar system barycenters based on DE440s ephemeris, Earth ITRF93 and the moon.
-
-You can extend SDK capabilities to other bodies by adding more kernels from this [page](https://naif.jpl.nasa.gov/naif/data_generic.html).
-
-To extend or update capabilities you can download new kernels from previous link and copy paste new kernels in yourproject/Data/SolarSytem/
-
-DE440s ephemeris provided with the SDK is time limited from 1849 DEC 26 00:00:00.000 ET  to 2150 JAN 22 00:00:00.000 ET
-
-
-
+    ```
+    Remark : If unspecified, all values are expressed in international system of units (meter, second, radian, m/s, ...)
