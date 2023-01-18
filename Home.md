@@ -322,4 +322,4 @@ In this example we will create a small program to compute maneuvers required to 
     Opportunity start at :2021-03-04 01:21:23.355170 (TDB)
     Opportunity end at :2021-03-04 04:33:14.824913 (TDB)
     ```
-    Remark : If unspecified, all values are expressed in international system of units (meter, second, radian, m/s, ...)
+    **Remark : If unspecified, all values are expressed in international system of units (meter, second, radian, m/s, ...)**
