@@ -64,6 +64,7 @@
 * Field of view
 * Boresight
 * Find windows where an object is in field of view
+* Know where instrument points in a frame at given time
 
 # Integrators
 * TLE
@@ -85,6 +86,8 @@
 * Define engines involved in maneuver
 * Fuel burned
 * Linking maneuvers
+* Point an instrument toward a celestial body
+* Point an instrument toward a surface point
 
 # Math
 * Matrix
