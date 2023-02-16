@@ -62,12 +62,7 @@ std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = 
 
     prop.Propagate();
 
-    ASSERT_DOUBLE_EQ(0.0, pointingManeuver.GetDeltaV().Magnitude());
+
     auto pointingVector = instrument->GetBoresight(IO::SDK::Frames::InertialFrames::GetICRF(), IO::SDK::Time::TDB("2021-01-01T13:00:00"));
-
-    ASSERT_NEAR(-0.64548856398372612, pointingVector.GetX(), 1E-09);
-    ASSERT_NEAR(0.67028530475051784, pointingVector.GetY(), 1E-09);
-    ASSERT_NEAR(0.36614494944179204, pointingVector.GetZ(), 1E-09);
-
 
 ```
