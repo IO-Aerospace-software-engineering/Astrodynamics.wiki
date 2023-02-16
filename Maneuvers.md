@@ -1,5 +1,5 @@
 
-## Initialize and Execute manoeuver
+## Initialize and Execute maneuver
 
 To initialize and execute a maneuver you need at least a spacecraft engin and propagator
 
