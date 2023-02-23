@@ -77,7 +77,35 @@
     ASSERT_STREQ("2021-05-17 19:35:42.885022 (TDB)", windows[0].GetStartDate().ToTDB().ToString().c_str());
     ASSERT_STREQ("2021-05-18 04:17:40.875540 (UTC)", windows[0].GetEndDate().ToString().c_str());
 ```
+## Find body visibility widows from site
+```C++
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+    auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+    auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth);
 
+    //Position virtual station on same location as DSS-13 at local noon
+    IO::SDK::Sites::Site s{399113, "FK_DSS-13",
+                           IO::SDK::Coordinates::Geodetic(-116.7944627147624 * IO::SDK::Constants::DEG_RAD, 35.2471635434595 * IO::SDK::Constants::DEG_RAD, 1070.0), earth};
+
+    std::vector<IO::SDK::OrbitalParameters::StateVector> svectors;
+    IO::SDK::Time::TDB startDate("2023-02-18 00:00:00 TDB");
+    for (int i = 0; i < 50; ++i)
+    {
+        auto epoch = startDate.Add(IO::SDK::Time::TimeSpan(3600s * i));
+        svectors.push_back(s.GetStateVector(IO::SDK::Frames::InertialFrames::GetICRF(), epoch));
+    }
+
+    s.WriteEphemeris(svectors);
+
+    auto res=s.GetStateVector(*moon,IO::SDK::Frames::InertialFrames::GetICRF(),IO::SDK::AberrationsEnum::None,IO::SDK::Time::TDB("2023-02-19 00:00:00 TDB"));
+
+    auto windows = s.FindBodyVisibilityWindows(*moon, IO::SDK::Time::Window<IO::SDK::Time::UTC>(IO::SDK::Time::TDB("2023-02-19 00:00:00 TDB").ToUTC(),
+                                                                                                IO::SDK::Time::TDB("2023-02-20 00:00:00 TDB").ToUTC()),
+                                               IO::SDK::AberrationsEnum::None);
+    ASSERT_EQ(1, windows.size());
+    ASSERT_STREQ("2023-02-19 14:33:27.641498 (TDB)", windows[0].GetStartDate().ToTDB().ToString().c_str());
+    ASSERT_STREQ("2023-02-19 23:57:41.629575 (UTC)", windows[0].GetEndDate().ToString().c_str());
+```
 ## GetStateVector
 ```C++
     auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
