@@ -1,7 +1,7 @@
 ## Initialization
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10); // Sun NAIF ID Codes is 10
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 // Create LaunchSite
 auto ls = std::make_shared<IO::SDK::Sites::LaunchSite>(1, "S1", IO::SDK::Coordinates::Geodetic(-81.0 * IO::SDK::Constants::DEG_RAD, 28.5 * IO::SDK::Constants::DEG_RAD, 0.0), earth);
@@ -33,7 +33,7 @@ double nonInertialInsertionVelocity= launch.GetNonInertialInsertionVelocity();
 
 ## Get launch windows
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10); // Sun NAIF ID Codes is 10
 auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 // Create LaunchSite
@@ -74,8 +74,8 @@ double firstWindowNonInertialInsertionVelocity = windows[0].GetNonInertialInsert
 
 ## Get south (launch site) launch windows
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10); // Sun NAIF ID Codes is 10
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
 
 // Create LaunchSite
 auto ls = std::make_shared<IO::SDK::Sites::LaunchSite>(1, "S1", IO::SDK::Coordinates::Geodetic(-104.0 * IO::SDK::Constants::DEG_RAD, -41.0 * IO::SDK::Constants::DEG_RAD, 0.0), earth);
