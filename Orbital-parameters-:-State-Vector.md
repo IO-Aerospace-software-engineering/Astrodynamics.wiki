@@ -1,6 +1,6 @@
 ## Initialization
 ```C++
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(1, "earth");
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(1);
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(1.0, 2.0, 3.0), IO::SDK::Math::Vector3D(4.0, 5.0, 6.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
 	ASSERT_DOUBLE_EQ(1.0, sv.GetPosition().GetX());
 	ASSERT_DOUBLE_EQ(2.0, sv.GetPosition().GetY());
@@ -30,7 +30,7 @@
 
 ## GetSpecificAngularMomentum
 ```C++
-	auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
+	auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10);
 	IO::SDK::OrbitalParameters::StateVector sv(sun, IO::SDK::Math::Vector3D(149.6e9, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 2.98e4, 0.0), IO::SDK::Time::TDB(0.0s), IO::SDK::Frames::InertialFrames::GetICRF());
 	ASSERT_DOUBLE_EQ(4458080000000000.0, sv.GetSpecificAngularMomentum().Magnitude()); //Earth momentum
 ```
@@ -45,7 +45,7 @@
 ## GetSemiMajorAxis
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -55,7 +55,7 @@
 ## GetEccentricity
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
