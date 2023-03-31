@@ -16,8 +16,8 @@ bool isNotAzimuthLaunchAllowed = ls.IsAzimuthLaunchAllowed(1.5);
 
 ## Exception thrown if two azimuth range added on launch site intersects
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun);
 
 IO::SDK::Sites::LaunchSite ls{1, "S1", IO::SDK::Coordinates::Geodetic(0.0, 45.0 * IO::SDK::Constants::DEG_RAD, 0.0), earth};
 
