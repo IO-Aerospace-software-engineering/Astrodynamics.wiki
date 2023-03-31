@@ -1,6 +1,6 @@
 ## Initialization and get informations
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create ConicOrbitalElements
 IO::SDK::OrbitalParameters::ConicOrbitalElements conic(earth, 7000000.0, 0.5, 2.0, 3.0, 1.0, 1.57, IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -29,7 +29,7 @@ IO::SDK::OrbitalParameters::ConicOrbitalElements conicFromArray(earth, elts, IO:
 ```
 ## Get time to mean anomaly
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create ConicOrbitalElements
 IO::SDK::OrbitalParameters::ConicOrbitalElements conic(earth, 7000000.0, 0.5, 2.0, 3.0, 4.0, 0.0, IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -40,7 +40,7 @@ IO::SDK::Time::TDB epoch = conic.GetTimeToMeanAnomaly(IO::SDK::Constants::PI2); 
 
 ## Get time to true anomaly
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create ConicOrbitalElements
 IO::SDK::OrbitalParameters::ConicOrbitalElements conic(earth, 7000000.0, 0.5, 2.0, 3.0, 4.0, 0.0, IO::SDK::Time::TDB(0.0s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -52,7 +52,7 @@ IO::SDK::Time::TDB epoch = conic.GetTimeToTrueAnomaly(IO::SDK::Constants::PI); /
 ## Get state vector
 ```C++
 // ISS
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 double a = 6.800803544958167E+06;
 IO::SDK::Time::TimeSpan ts(std::chrono::duration<double>(IO::SDK::Constants::_2PI * std::sqrt((a * a * a) / earth->GetMu())));
@@ -75,7 +75,7 @@ IO::SDK::OrbitalParameters::StateVector sv = conic.GetStateVector(IO::SDK::Time:
 
 ## Get mean motion
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create ConicOrbitalElements from array
 double elts[11]{6794349.7510811854, 1.353139738203394E-03, 5.171921958517460E+01, 3.257605322534260E+01, 1.062574316262159E+02, 4.541224977546975E+01, 663724800.00001490, 3.986004418e14, 4.552280986634524E+01, 6.800803544958167E+06, 5581.5051305524184};
@@ -86,7 +86,7 @@ auto conicMeanMotion = conicFromArray.GetMeanMotion();
 
 ## Get specific orbital energy
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create ConicOrbitalElements from array
 double elts[11]{6794349.7510811854, 1.353139738203394E-03, 5.171921958517460E+01, 3.257605322534260E+01, 1.062574316262159E+02, 4.541224977546975E+01, 663724800.00001490, 3.986004418e14, 4.552280986634524E+01, 6.800803544958167E+06, 5581.5051305524184};
@@ -97,7 +97,7 @@ auto conicSpecificOrbitalEnergy = conicFromArray.GetSpecificOrbitalEnergy(); // 
 
 ## Get specific angular momentum
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create ConicOrbitalElements from array
 double elts[11]{6794349.7510811854, 1.353139738203394E-03, 5.171921958517460E+01, 3.257605322534260E+01, 1.062574316262159E+02, 4.541224977546975E+01, 663724800.00001490, 3.986004418e14, 4.552280986634524E+01, 6.800803544958167E+06, 5581.5051305524184};
