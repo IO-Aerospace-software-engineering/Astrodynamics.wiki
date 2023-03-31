@@ -1,6 +1,6 @@
 ## Check if ApogeeHeightChangingManeuver can execute
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6800000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 9000.0, 0.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -28,7 +28,7 @@ bool canExecute = acm.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector
 
 ## Increase apogee height
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6678000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 7727.0, 0.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -70,7 +70,7 @@ double acmDeltaVZ = acmDeltaV.GetZ();
 
 ## Decrease apogee height
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(42164000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 3075.035, 0.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
