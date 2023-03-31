@@ -24,9 +24,9 @@ Example :
 
 using namespace std::chrono_literals;
 
- auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
-    auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
-    auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth);
+ auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10);
+    auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun);
+    auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, earth);
     
     IO::SDK::Sites::Site site(13001, "targetedSite", IO::SDK::Coordinates::Geodetic(1.1159563818495755, 0.0020551285296693113, 0.0), earth);
 
