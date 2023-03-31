@@ -1,7 +1,7 @@
 ## Get and use orientation of NadirAttitude
 
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6678000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 7727.0, 0.0), IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -44,7 +44,7 @@ auto sOrientationsCoverageWindowLengthSeconds = sOrientationsCoverageWindow.GetL
 
 ## Get and use minimum epoch orientation of NadirAttitude
 ```C++
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6678000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 7727.0, 0.0), IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Frames::InertialFrames::GetICRF());
