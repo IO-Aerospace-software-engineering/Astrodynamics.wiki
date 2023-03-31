@@ -26,7 +26,7 @@ IO::SDK::OrbitalParameters::EquinoctialElements eq(earth, IO::SDK::Time::TDB(120
 
 ## Initialization from Keplerian and get informations
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Keplerian elements
 double p = 6.780E+06;
@@ -74,7 +74,7 @@ double eqMeanAnomaly = eq.GetMeanAnomaly();
 
 ## Get ISS mean anomaly
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Keplerian elements
 double ecc = 8.258860265483704E-04;
@@ -100,7 +100,7 @@ auto m0Res = eq.GetMeanAnomaly();
 
 ## Trajectory type
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Keplerian elements
 double ecc = 0.5;
