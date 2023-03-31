@@ -1,8 +1,8 @@
 ## Get and use orientation of TowardObjectAttitude
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
-auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth); // Moon NAIF ID Codes is 301, earth parameter is the center of motion for moon
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10); // Sun NAIF ID Codes is 10
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
+auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, earth); // Moon NAIF ID Codes is 301, earth parameter is the center of motion for moon
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6678000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 7727.0, 0.0), IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -41,9 +41,9 @@ auto newVector = s.Front.Rotate(orientation.GetQuaternion());
 
 ## Get orientation not before epoch
 ```C++
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun"); // Sun NAIF ID Codes is 10
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
-auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth); // Moon NAIF ID Codes is 301, earth parameter is the center of motion for moon
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10); // Sun NAIF ID Codes is 10
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun); // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
+auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, earth); // Moon NAIF ID Codes is 301, earth parameter is the center of motion for moon
 
 // Create OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6678000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 7727.0, 0.0), IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Frames::InertialFrames::GetICRF());
