@@ -38,7 +38,7 @@ Identifying rules are based on [NAIF ID codes](https://naif.jpl.nasa.gov/pub/nai
 > Planet id = barycenter id * 100 + 99   
 > Earth id = 3 * 100 + 99 = 399
 
-> Moon id = barycenter id * 100 + 1   
+> Moon id = barycenter id * 100 + n : where n is object number   
 > Moon id = 3 * 100 + 1 = 301
 
 ### Spacecrafts
