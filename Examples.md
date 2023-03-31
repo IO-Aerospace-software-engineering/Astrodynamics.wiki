@@ -1,4 +1,4 @@
-## Where find examples
+## Where to find examples
 
 To help you in your developments you can use unit tests as examples.
 
