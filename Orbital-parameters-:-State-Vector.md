@@ -37,7 +37,7 @@
 
 ## GetSpecificOrbitalEnergy
 ```C++
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 	ASSERT_DOUBLE_EQ(-29305465.588067468, sv.GetSpecificOrbitalEnergy()); //Earth momentum
 ```
@@ -65,7 +65,7 @@
 ## GetInclination
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -75,7 +75,7 @@
 ## GetPeriapsisArgument
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -85,7 +85,7 @@
 ## GetRAN
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -95,7 +95,7 @@
 ## GetMeanAnomaly
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -105,7 +105,7 @@
 ## GetTrueAnomaly
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -115,7 +115,7 @@
 ## GetPeriod
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -125,7 +125,7 @@
 ## GetMeanMotion
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -135,7 +135,7 @@
 ## IsElliptical
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(-6.116559469556896E+06, -1.546174698676721E+06, 2.521950157430313E+06), IO::SDK::Math::Vector3D(-8.078523150700097E+02, -5.477647950892673E+03, -5.297615757935174E+03), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -145,7 +145,7 @@
 ## IsHyperbolic
 ```C++
 	//ISS
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(6800000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 18000.0, 0.0), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
 
 	//Low accuracy due to conical propagation
@@ -155,7 +155,7 @@
 ## IsParabolic
 ```C++
 	//FICTIVE
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); //GEOPHYSICAL PROPERTIES provided by JPL
 	double escapeVelocity = std::sqrt((earth->GetMu() * 2.0) / 6800000.0);
 
 	IO::SDK::OrbitalParameters::StateVector sv(earth, IO::SDK::Math::Vector3D(6800000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, escapeVelocity, 0.0), IO::SDK::Time::TDB(663724800.00001490s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -167,9 +167,9 @@
 ## CheckUpdateCenterOfMotionToParentBody
 ```C++
 	//FICTIVE
-	auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");			//GEOPHYSICAL PROPERTIES provided by JPL
-	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun); //GEOPHYSICAL PROPERTIES provided by JPL
-	auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10);			//GEOPHYSICAL PROPERTIES provided by JPL
+	auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun); //GEOPHYSICAL PROPERTIES provided by JPL
+	auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, earth); //GEOPHYSICAL PROPERTIES provided by JPL
 
 	//Define SV with earth as center of motion but the influence body is the sun in this case at 2021-01-01 00:00:00.000000 TDB
 	IO::SDK::OrbitalParameters::StateVector sv{earth, IO::SDK::Math::Vector3D(2000000000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 3000.0, 0.0), IO::SDK::Time::TDB(662731200.000000s), IO::SDK::Frames::InertialFrames::GetICRF()};
