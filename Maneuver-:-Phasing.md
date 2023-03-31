@@ -12,7 +12,7 @@ auto a = IO::SDK::Maneuvers::PhasingSemiMajorAxis(3.986004418E14, IO::SDK::Time:
 
 ## Check if can execute
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create two OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::ConicOrbitalElements>(earth, 6800000.0, 0.5, 0.0, 0.0, 0.0, 0.0, IO::SDK::Time::TDB(0.0s), IO::SDK::Frames::InertialFrames::GetICRF());
@@ -41,7 +41,7 @@ maneuver.CanExecute(s.GetOrbitalParametersAtEpoch()->GetStateVector(1.0 * IO::SD
 
 ## Try execute
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Create two OrbitalParameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::EquinoctialElements>(earth, 42164000.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -IO::SDK::Constants::PI2, IO::SDK::Constants::PI2, IO::SDK::Time::TDB(0.0s), IO::SDK::Frames::InertialFrames::GetICRF());
