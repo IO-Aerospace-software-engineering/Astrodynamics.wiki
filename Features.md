@@ -1,4 +1,6 @@
-# Celestial body
+# IO SDK features
+
+## Celestial body
 * Get mass
 * Get standard gravitational parameter
 * Get orbital parameters at epoch
@@ -16,7 +18,7 @@
 * Find Windows when a numerical constraint occurs
 * Find Windows when an occultation occurs
 
-# Spacecraft
+## Spacecraft
 * Get mass
 * Get standard gravitational parameter
 * Get orbital parameters at epoch
@@ -37,13 +39,13 @@
 * Find Windows where a numerical constraint occurs
 * Find Windows when occultation occurs
 
-# Aberrations
+## Aberrations
 * Converged Newtonian light time correction
 * Planetary aberration
 * Stellar aberration
 * Transmission from observer
 
-# Coordinates
+## Coordinates
 * Cylindrical
 * Geodetic
 * Horizontal
@@ -53,24 +55,24 @@
 * Rectangular
 * Spherical
 
-# Frames
+## Frames
 * Body fixed frames
 * Inertial frames
 * Site frames
 * Spacecraft frames
 * Instrument frames
 
-# Instruments
+## Instruments
 * Field of view
 * Boresight
 * Find windows where an object is in field of view
 * Know where instrument points in a frame at given time
 
-# Integrators
+## Integrators
 * TLE
 * Verlet-Velocity
 
-# Maneuvers
+## Maneuvers
 * Get launch windows
 * Apogee height changing
 * Perigee height changing
@@ -89,18 +91,18 @@
 * Point an instrument toward a celestial body
 * Point an instrument toward a surface point
 
-# Math
+## Math
 * Matrix
 * Quaternion
 * Vector
 
-# Orbital parameters
+## Orbital parameters
 * Conic orbital parameters
 * Equinoctial orbital parameters
 * State vector
 * Two lines elements
 
-# Orbital parameters operations
+## Orbital parameters operations
 * Get center of motion
 * Get epoch
 * Get period
@@ -123,10 +125,10 @@
 * Get mean longitude
 * Get true longitude
 
-# Propagator
+## Propagator
 * Set a propagator based on custom integrator
 
-# Site
+## Site
 * Get state vector
 * Get illumination parameters (Emission angle, Phase angle, Incidence angle)
 * Find by day windows
@@ -134,7 +136,7 @@
 * Find windows on illumination constraints
 * Get horizontal coordinates to body from site
 
-# Time
+## Time
 * TDB
 * UTC
 * Converter UTC <=> TDB
