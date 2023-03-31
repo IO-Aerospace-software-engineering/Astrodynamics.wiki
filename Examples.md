@@ -6,4 +6,4 @@ You can find unit tests [here](https://github.com/IO-Aerospace-software-engineer
 
 ## Navigate through the code
 
-If you want to navigate through the code you can use auto generated documentation [here](https://github.com/IO-Aerospace-software-engineering/SDK/blob/develop/Docs/html/index.html)
+If you want to navigate through the code you can use auto generated documentation [here](https://htmlpreview.github.io/?https://github.com/IO-Aerospace-software-engineering/SDK/blob/develop/Docs/html/index.html)
