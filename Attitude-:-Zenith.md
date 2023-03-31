@@ -1,7 +1,7 @@
 ## Get orientation
 ```C++
 // Earth NAIF ID Codes is 399, sun parameter is the center of motion for earth
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth");
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399);
 
 // Create orbital parameters
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams1 = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6678000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 7727.0, 0.0), IO::SDK::Time::TDB("2021-01-01T13:00:00"), IO::SDK::Frames::InertialFrames::GetICRF());
