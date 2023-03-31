@@ -13,7 +13,7 @@ IO::SDK::Math::Vector3D force = IO::SDK::Integrators::Forces::ComputeForce(m1, m
 
 IO::SDK::Integrators::Forces::GravityForce gravityForce;
 
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth");
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399);
 
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(10000000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 1000.0, 0.0), IO::SDK::Time::TDB(100.0s), IO::SDK::Frames::InertialFrames::GetICRF());
 
@@ -30,9 +30,9 @@ auto force = gravityForce.Apply(spc, *dynamic_cast<IO::SDK::OrbitalParameters::S
 IO::SDK::Integrators::Forces::GravityForce gravityForce;
 IO::SDK::Time::TDB epoch("2021-Jan-01 00:00:00.0000 TDB");
 
-auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10, "sun");
-auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth", sun);
-auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, "moon", earth);
+auto sun = std::make_shared<IO::SDK::Body::CelestialBody>(10);
+auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, sun);
+auto moon = std::make_shared<IO::SDK::Body::CelestialBody>(301, earth);
 
 std::unique_ptr<IO::SDK::OrbitalParameters::OrbitalParameters> orbitalParams = std::make_unique<IO::SDK::OrbitalParameters::StateVector>(earth, IO::SDK::Math::Vector3D(6800000.0, 0.0, 0.0), IO::SDK::Math::Vector3D(0.0, 8000.0, 0.0), epoch, IO::SDK::Frames::InertialFrames::GetICRF());
 
