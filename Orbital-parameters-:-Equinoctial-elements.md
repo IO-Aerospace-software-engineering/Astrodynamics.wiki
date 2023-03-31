@@ -1,6 +1,6 @@
 ## Initialization
 ```C++
-const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399, "earth"); // Earth NAIF ID Codes is 399
+const auto earth = std::make_shared<IO::SDK::Body::CelestialBody>(399); // Earth NAIF ID Codes is 399
 
 // Keplerian elements
 double p = 1.0e7;
