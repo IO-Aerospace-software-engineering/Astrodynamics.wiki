@@ -6,16 +6,11 @@ This project has been initiated to make life easier for people who don't know cs
 
 The goal of this project is to :
 - Allow object oriented development and provide high level objects
-- Abstract kernels and frames files management
+- Abstract file handling (kernels, frames, ...)
 - Provides a body integrator
 - Simulate spacecraft and impulsive maneuvers
 - Evaluate constraints like occultations, body in instrument field of view, ...
     
-## Project status
-
-[![IO SDK Integration](https://github.com/IO-Aerospace-software-engineering/SDK/actions/workflows/cmake.yml/badge.svg?branch=develop)](https://github.com/IO-Aerospace-software-engineering/SDK/actions/workflows/cmake.yml)
-
-[![IO SDK Code coverage](https://img.shields.io/badge/Code%20coverage-Passing-Green.svg)](https://htmlpreview.github.io/?https://github.com/IO-Aerospace-software-engineering/SDK/blob/develop/coverage/index.html)
 
 # Quick start
 ## Download SDK
