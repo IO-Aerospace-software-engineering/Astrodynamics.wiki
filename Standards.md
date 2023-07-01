@@ -3,7 +3,7 @@
 All inputs and outputs values are expressed in [international system of units](https://en.wikipedia.org/wiki/International_System_of_Units)
 
 ## Identifying object
-In IO SDK an object could be a celestial body, a spacecraft, an instrument and some methods require object id to perform operation.
+In IO Astrodynamics an object could be a celestial body, a spacecraft, an instrument and some methods require object id to perform operation.
 
 Identifying rules are based on [NAIF ID codes](https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/req/naif_ids.html#NAIF%20Object%20ID%20numbers)
 
