@@ -1,4 +1,5 @@
-# Introduction
+# Astrodynamics
+Welcome!
 
 Astrodynamics toolkit can be seen as an extension and a C++ wrapper of cspice toolkit(N 67) developped by the JPL.
 
@@ -7,22 +8,21 @@ This project has been initiated to make life easier for people who don't know cs
 The goal of this project is to :
 - Allow object oriented development and provide high level objects
 - Abstract file handling (kernels, frames, ...)
-- Provides a body integrator
-- Simulate spacecraft and impulsive maneuvers
+- Provide a body integrator
+- Simulate Spacecraft and impulsive maneuvers
 - Evaluate constraints like occultations, body in instrument field of view, ...
-    
 
 # Quick start
-## Download SDK
+## Download Astrodynamics framework
 Download the latest Linux or Windows release :
-[Releases](https://github.com/IO-Aerospace-software-engineering/SDK/releases)
+[Releases](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/releases)
 
 At this stage we assume that you have mastered your development environment but if you need some advises for yours developments we suggest you this approach :
 - [Cross plateform development](https://code.visualstudio.com/docs/cpp/cmake-linux)
 - [Linux development](https://code.visualstudio.com/docs/cpp/config-linux)
 - [Windows development](https://code.visualstudio.com/docs/cpp/config-mingw)
 
-In this quick start you have 2 options to install the SDK, one from binaries another from cmake.
+In this quick start you have 2 options to install the framework, one from binaries another from cmake.
 
 ## Option 1 - Install from binaries
 ### On Linux
@@ -30,16 +30,8 @@ In this quick start you have 2 options to install the SDK, one from binaries ano
 1. Create your C/C++ project folder, in this example we assume your output path will be called "build" but you can use the name of your choice. 
 
 2. Extract **Includes** folder from archive IO-Toolkit-Linux-vx.x.xx-x to folder /usr/local/include/IO/.
-3. Copy **libIO.SDK.so** to /usr/local/lib/
-
-4. Extract **Data** folder from archive IO-Toolkit-Linux-vx.x.xx-x to your build folder.
-5. You should have :
-    ```
-    YourProject
-        | build
-           | Data
-    ```
-
+3. Copy **libIO.Astrodynamics.so** to /usr/local/lib/
+4. Extract **Data** folder from archive IO-Toolkit-Linux-vx.x.xx-x into your computer.
 
 ### On Windows
 
@@ -47,30 +39,29 @@ In this quick start you have 2 options to install the SDK, one from binaries ano
 
 2. From the dll package you just downloaded
    - Copy **Includes** folder at the root of the project
-   - Copy **IO.SDK.dll** and **IO.SDK.lib** in the root folder(used to link libraries) and in the build folder(used at runtime).
-   - Copy folder : **Data** into the build folder\ 
+   - Copy **IO.Astrodynamics.dll** and **IO.Astrodynamics.lib** in the root folder(used to link libraries) and in the build folder(used at runtime).
+   - Copy **Data** folder into your computer. 
 
     You should have a folder tree like that :
    
     ```
     YourProject
       | Includes
-      | build
-         | Data
-         | IO.SDK.dll
-         | IO.SDK.lib
-      | IO.SDK.dll
-      | IO.SDK.lib
+      | build         
+         | IO.Astrodynamics.dll
+         | IO.Astrodynamics.lib
+      | IO.Astrodynamics.dll
+      | IO.Astrodynamics.lib
     ```
 
 ## Option 2 - Build and install from source code
     
 ```bash
 #Clone project    
-git clone https://github.com/IO-Aerospace-software-engineering/SDK.git
+git clone https://github.com/IO-Aerospace-software-engineering/Astrodynamics.git
 
 #Go into directory
-cd SDK
+cd Astrodynamics
 
 #Create build directory    
 mkdir build_release
@@ -83,20 +74,11 @@ cmake -DCMAKE_BUILD_TYPE=Release ..
 
 #Build project
 #-j 4 option is used to define how many threads could be used to compile project, is this example will use 4 threads
-cmake --build . --config Release --target IO.SDK -j 4
+cmake --build . --config Release --target IO.Astrodynamics -j 4
 
 #Install libraries and includes
 #This command must be executed with admin rights
-cmake --install IO.SDK
-
-#When you create a project that will use the SDK, don't forget to import **Data** into your build directory.
-#We suggest you to use Data from IO.SDK.Tests project because these data have been used to approved software
-#You could use one of these scripts to copy data folder:
-#========Windows user======== : 
-cp ../IO.SDK.Tests/Data/Windows/ <your build path>
-
-#========Linux user======== : 
-cp ../IO.SDK.Tests/Data/Linux/ <your build path>
+cmake --install IO.Astrodynamics
 
 ```
 
@@ -109,26 +91,24 @@ Windows users should have a folder tree like that for their project :
  YourProject
    | Includes
    | build_release
-      | Data
-      | IO.SDK.dll
-      | IO.SDK.lib
-   | IO.SDK.dll
-   | IO.SDK.lib
+      | IO.Astrodynamics.dll
+      | IO.Astrodynamics.lib
+   | IO.Astrodynamics.dll
+   | IO.Astrodynamics.lib
 ```
 
 Linux users should have a folder tree like that :
 ```
 YourProject
    | build_release
-      | Data
 ```
     
-## Use the SDK
-Before use the SDK, you must install it.
+## Use the framework
+Before use the framework, you must install it.
 
 It can be installed from binaries or cmake, these procedures are described above. 
 
-In this example we will create a small program based on cmake to compute maneuvers required to join another spacecraft from earth surface and evaluate some constraints during the flight.
+In this example we will create a small program based on cmake to compute maneuvers required to join another Spacecraft from earth surface and evaluate some constraints during the flight.
 
 1. Ensure your CMake project contains at least these parameters :
     ```CMAKE
@@ -146,15 +126,15 @@ In this example we will create a small program based on cmake to compute maneuve
 
     if (MSVC)
         include_directories(${CMAKE_SOURCE_DIR}/Includes)
-        target_link_libraries(MyApp IO.SDK.dll)
+        target_link_libraries(MyApp IO.Astrodynamics.dll)
     elseif(UNIX)
         include_directories(/usr/local/include/IO)
-        find_library(IO_SDK_LIB NAMES libIO.SDK.so)
-        target_link_libraries(IOSDKTEST ${IO_SDK_LIB})
+        find_library(IO_Astrodynamics_LIB NAMES libIO.Astrodynamics.so)
+        target_link_libraries(IOAstrodynamicsTEST ${IO_Astrodynamics_LIB})
     endif ()
     ```
 
-2. You can create a scenario based on this [Example](https://github.com/IO-Aerospace-software-engineering/SDK/tree/develop/IO.SDK.Scenarios/Program.cpp)
+2. You can create a scenario based on this [Example](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/tree/develop/IO.Astrodynamics.Scenarios/Program.cpp)
 
 3. When you execute it, you should have this output :
 ```CMD
