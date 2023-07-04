@@ -1,4 +1,4 @@
-# IO SDK features
+# IO Astrodynamics features
 
 ## Celestial body
 * Get mass
