@@ -2,7 +2,7 @@
 
 To help you in your developments you can use unit tests as examples.
 
-You can find unit tests [here](https://github.com/IO-Aerospace-software-engineering/SDK/tree/main/IO.SDK.Tests)
+You can find unit tests [here](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/tree/main/IO.Astrodynamics.Tests)
 
 ## Navigate through the code
 
