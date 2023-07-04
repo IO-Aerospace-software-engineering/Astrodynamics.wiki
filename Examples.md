@@ -6,4 +6,4 @@ You can find unit tests [here](https://github.com/IO-Aerospace-software-engineer
 
 ## Navigate through the code
 
-If you want to navigate through the code you can go into IO.SDK/Docs folder, you will find html and LaTeX documentation.
+If you want to navigate through the code you can go into IO.Astrodynamics/Docs folder, you will find html and LaTeX documentation.
