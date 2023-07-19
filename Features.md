@@ -1,6 +1,6 @@
 # IO Astrodynamics features
 
-## Celestial body
+## Celestial items (Body, Barycenters, Lagrange points, Stars)
 * Get mass
 * Get standard gravitational parameter
 * Get orbital parameters at epoch
