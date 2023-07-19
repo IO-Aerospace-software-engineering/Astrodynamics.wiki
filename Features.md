@@ -47,7 +47,7 @@
 
 ## Coordinates
 * Cylindrical
-* Geodetic
+* Planetodetic
 * Horizontal
 * Latitudinal
 * Planetographic
