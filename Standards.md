@@ -34,6 +34,12 @@ Identifying rules are based on [NAIF ID codes](https://naif.jpl.nasa.gov/pub/nai
 * 9           'PLUTO BARYCENTER'
 * 10          'SUN'
 
+### Lagrange points
+* 391 'L1'
+* 392 'L2'
+* 394 'L4'
+* 395 'L5'
+
 ### Planets and moons
 > Planet id = barycenter id * 100 + 99   
 > Ex. Earth id = 3 * 100 + 99 = 399
