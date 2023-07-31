@@ -139,6 +139,7 @@
 ## Time
 * TDB
 * UTC
-* Converter UTC <=> TDB
-* Converter Spacecraft clock <=> TDB/UTC
+* Julian date
+* Converter
+
 
