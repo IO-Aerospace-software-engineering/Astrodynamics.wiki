@@ -17,6 +17,7 @@
 * Get sideral rotation period
 * Find Windows when a numerical constraint occurs
 * Find Windows when an occultation occurs
+* Compute geosynchronous orbit around a celestial body
 
 ## Spacecraft
 * Get mass
