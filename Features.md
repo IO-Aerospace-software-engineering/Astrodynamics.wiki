@@ -28,7 +28,6 @@
 * Get sub solar point
 * Define orientation by quaternion
 * Get orientation
-* Define ephemeris
 * Get ephemeris
 * Get orientation windows coverage
 * Get spacecraft's clock
@@ -69,28 +68,6 @@
 * Find windows where an object is in field of view
 * Know where instrument points in a frame at given time
 
-## Integrators
-* TLE
-* Verlet-Velocity
-
-## Maneuvers
-* Get launch windows
-* Apogee height changing
-* Perigee height changing
-* Apsidal alignement
-* Combined maneuver (plane alignment + semi major axis)
-* Plane changing
-* Phasing
-* Maneuver windows
-* Thrust windows
-* Delta V
-* Spacecraft orientation
-* Thrust duration
-* Define engines involved in maneuver
-* Fuel burned
-* Linking maneuvers
-* Point an instrument toward a celestial body
-* Point an instrument toward a surface point
 
 ## Math
 * Matrix
@@ -126,14 +103,12 @@
 * Get mean longitude
 * Get true longitude
 
-## Propagator
-* Set a propagator based on custom integrator
-
 ## Site
 * Get state vector
 * Get illumination parameters (Emission angle, Phase angle, Incidence angle)
-* Find by day windows
-* Find by night windows
+* Launch windows
+  * Find by day windows
+  * Find by night windows
 * Find windows on illumination constraints
 * Get horizontal coordinates to body from site
 
