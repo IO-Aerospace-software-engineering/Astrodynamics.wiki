@@ -12,4 +12,4 @@ To extend or update capabilities you can download new kernels from previous link
 IO::SDK::Kernels::KernelsLoader::Load("MyData/SolarSystem"); //Path example
 ```
 
-DE440s ephemeris provided with the SDK is time limited from 1849 DEC 26 00:00:00.000 ET  to 2150 JAN 22 00:00:00.000 ET
+DE440s ephemeris provided with the SDK is time limited from 1849 DEC 26 00:00:00.000 ET  to 2150 JAN 22 00:00:00.000 ET but you can obviously use your own kernels
