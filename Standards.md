@@ -8,12 +8,12 @@ Identifying rules are based on [NAIF ID codes](https://naif.jpl.nasa.gov/pub/nai
 
 ### Solar system objects
 To simplify usage of the Framework the majority of known solar system objects have been embedded in the software here:
-* [Barycenters](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics/SolarSystemObjects/Barycenters.cs)
-* [Stars](https://github.com/IO-Aerospace-software-engineering/Astrodynamics.Net/blob/main/IO.Astrodynamics/SolarSystemObjects/Stars.cs)
-* [Planet and moons](https://github.com/IO-Aerospace-software-engineering/Astrodynamics.Net/blob/main/IO.Astrodynamics/SolarSystemObjects/PlanetsAndMoons.cs)
-* [Comets](https://github.com/IO-Aerospace-software-engineering/Astrodynamics.Net/blob/main/IO.Astrodynamics/SolarSystemObjects/Comets.cs)
-* [Asteroids](https://github.com/IO-Aerospace-software-engineering/Astrodynamics.Net/blob/main/IO.Astrodynamics/SolarSystemObjects/Asteroids.cs)
-* [Ground stations](https://github.com/IO-Aerospace-software-engineering/Astrodynamics.Net/blob/main/IO.Astrodynamics/SolarSystemObjects/GroundStations.cs)
+* [Barycenters](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics/SolarSystemObjects/Barycenters.cs)
+* [Stars](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics/SolarSystemObjects/Stars.cs)
+* [Planet and moons](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics/SolarSystemObjects/PlanetsAndMoons.cs)
+* [Comets](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics/SolarSystemObjects/Comets.cs)
+* [Asteroids](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics/SolarSystemObjects/Asteroids.cs)
+* [Ground stations](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics/SolarSystemObjects/GroundStations.cs)
 
 ### Spacecrafts
 Spacecraft id must be a **negative number**.  
