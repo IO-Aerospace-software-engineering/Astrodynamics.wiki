@@ -1,7 +1,7 @@
 Some examples of main features based on unit tests
 
 ## Time
-* [Convert to TDB from UTC](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Tests/Time/DateTimeTest.cs#L10)
+* [Convert to TDB from UTC](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Net/IO.Astrodynamics.Tests/Time/DateTimeTest.cs#L10)
 
 * [Convert to TDB from local](https://github.com/IO-Aerospace-software-engineering/Astrodynamics/blob/main/IO.Astrodynamics.Tests/Time/DateTimeTest.cs#L23)
 
