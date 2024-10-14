@@ -39,6 +39,7 @@ This framework provides the following features :
   * ICRF / J2000
   * Ecliptic J2000
   * Ecliptic B1950
+  * True equator mean equinox
   * Galactic
   * B1950
   * FK4
@@ -64,7 +65,7 @@ This framework provides the following features :
   * Zenith
 * Surface site on any celestial body
 * Evaluate launch opportunities
-* Use or convert different time referential (Calendar, Julian, seconds from J2000, TDB, UTC, Local)
+* Use or convert different time referential (Calendar, Julian, seconds from J2000, TDB, UTC, GPS, TDT, Local)
 * Get celestial body information based on Naif kernels
 * Find time windows based on distance constraints from spacecraft, celestial body or ground site
 * Find time windows based on occultation constraints from spacecraft, celestial body or ground site
@@ -75,8 +76,12 @@ This framework provides the following features :
 * Math tools
   * Vector
   * Matrix
+  * Plane
   * Quaternion
   * Lagrange interpolation
+  * Legendre polynomials
+  * Jacobian
+  * SLERP & LERP
 * Use the Framework through CLI (Command line interface)
   * Propagate small body and visualize it with Cosmographia
   * Sub observer point
