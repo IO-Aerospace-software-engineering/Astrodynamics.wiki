@@ -26,6 +26,7 @@ This framework provides the following features :
   * Solar radiation pressure
   * N-body perturbation
 * Compute and convert orbital parameters
+  * Find orbital parameters from observations
   * State vector
   * Two lines elements
   * Equinoctial
