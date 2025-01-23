@@ -8,8 +8,8 @@ This framework provides the following features :
   * Generate object from archive
   * Validate archive from Xml schemas
 * Spacecraft propagator
-  * Geopotentials model (Earth only)
-  * Simplified atmospheric model (Earth and Mars only)
+  * Geopotentials model (Earth built-in)
+  * Simplified atmospheric model (Earth and Mars built-in)
   * Solar radiation pressure
   * N-body perturbation
   * Impulsive maneuvers
