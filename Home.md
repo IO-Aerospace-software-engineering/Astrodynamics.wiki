@@ -14,6 +14,7 @@ This framework provides the following features :
   * Generate object from archive
   * Validate archive from Xml schemas
 * Orbit prediction from observation
+* Generate TLE from osculating elements
 * Spacecraft propagator
   * Geopotentials model (Earth only)
   * Simplified atmospheric model (Earth and Mars only)
